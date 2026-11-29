@@ -1,0 +1,98 @@
+{
+  "id": "deemed-input-tax-credit",
+  "name": "의제매입세액공제 계산기",
+  "blurb": "면세 농·축·수산물 매입액과 매출로 이번 부가세 신고 때 공제받을 의제매입세액을 어림합니다",
+  "category": "tax",
+  "headline": "면세 식재료 매입으로 부가세가 얼마나 줄어들까?",
+  "description": "음식점·제조업 개인 일반과세자가 면세 농·축·수산물을 사서 쓴 경우 부가가치세법 제42조 공제율(9/109·8/108 등)과 시행령 제84조 한도(과세표준의 75%·70%·60% 등)로 이번 과세기간 의제매입세액 공제액을 계산합니다.",
+  "inputs": [
+    { "key": "bizType", "label": "업종", "type": "select", "default": 0,
+      "help": "개인 일반과세자 기준입니다. 과세유흥장소와 법인은 계산하지 않습니다.",
+      "options": [
+        { "label": "음식점 (개인)", "value": 0 },
+        { "label": "과자점·도정·제분·떡방앗간 (개인)", "value": 1 },
+        { "label": "그 밖의 제조업 (개인)", "value": 2 }
+      ] },
+    { "key": "taxBase", "label": "이번 과세기간 매출 과세표준 (부가세 뺀 금액)", "type": "money", "default": 100000000,
+      "help": "면세 농산물 등으로 만든 음식·제품을 판 매출의 공급가액 합계. 2026년 2기라면 7~12월 6개월분" },
+    { "key": "purchases", "label": "이번 과세기간 면세 농·축·수산물 매입액", "type": "money", "default": 40000000,
+      "help": "계산서·신용카드·현금영수증으로 증빙되는 면세 식재료 매입 합계 (운임 등 부대비용은 빼세요)" }
+  ],
+  "constants": [
+    { "key": "restLowNum", "value": 9, "label": "음식점 개인 과세표준 2억 원 이하 공제율 109분의 9의 분자",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 1호 나목 '108분의 8(과세표준 2억원 이하인 경우에는 2026년 12월 31일까지 109분의 9)'" },
+    { "key": "restLowDen", "value": 109, "label": "음식점 개인 과세표준 2억 원 이하 공제율 109분의 9의 분모",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 1호 나목 '109분의 9'" },
+    { "key": "restHighNum", "value": 8, "label": "음식점 개인 과세표준 2억 원 초과 공제율 108분의 8의 분자",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 1호 나목 '가목 외의 음식점을 경영하는 사업자 중 개인사업자 108분의 8'" },
+    { "key": "restHighDen", "value": 108, "label": "음식점 개인 과세표준 2억 원 초과 공제율 108분의 8의 분모",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 1호 나목 '108분의 8'" },
+    { "key": "bakeNum", "value": 6, "label": "과자점·도정·제분·떡방앗간 개인 공제율 106분의 6의 분자",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 2호 가목 '과자점업, 도정업, 제분업 및 떡류 제조업 중 떡방앗간을 경영하는 개인사업자 106분의 6'" },
+    { "key": "bakeDen", "value": 106, "label": "과자점 등 공제율 106분의 6의 분모",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 2호 가목 '106분의 6'" },
+    { "key": "mfgNum", "value": 4, "label": "그 밖의 제조업 중소기업·개인 공제율 104분의 4의 분자",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 2호 나목 '중소기업 및 개인사업자 104분의 4'" },
+    { "key": "mfgDen", "value": 104, "label": "그 밖의 제조업 공제율 104분의 4의 분모",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제42조", "evidence": "제42조제1항 표 2호 나목 '104분의 4'" },
+    { "key": "line1", "value": 100000000, "label": "한도 구간 기준 과세표준 1억 원",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제2호 가목 '과세표준이 1억원 이하인 경우'" },
+    { "key": "line2", "value": 200000000, "label": "한도·공제율 구간 기준 과세표준 2억 원",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제2호 나목 '1억원 초과 2억원 이하', 제3호 가목 '2억원 이하'" },
+    { "key": "restCap1", "value": 0.75, "label": "음식점 개인 과세표준 1억 원 이하 한도율 75%",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서(2027년 12월 31일까지) 제2호 가목 '과세표준에 100분의 75를 곱하여 계산한 금액'" },
+    { "key": "restCap2", "value": 0.7, "label": "음식점 개인 과세표준 1억~2억 원 한도율 70%",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제2호 나목 '100분의 70'" },
+    { "key": "restCap3", "value": 0.6, "label": "음식점 개인 과세표준 2억 원 초과 한도율 60%",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제2호 다목 '100분의 60'" },
+    { "key": "otherCap1", "value": 0.65, "label": "음식점 외 개인 과세표준 2억 원 이하 한도율 65%",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제3호 가목 '100분의 65'" },
+    { "key": "otherCap2", "value": 0.55, "label": "음식점 외 개인 과세표준 2억 원 초과 한도율 55%",
+      "source": "https://www.law.go.kr/법령/부가가치세법시행령/제84조", "evidence": "제84조제2항 단서 제3호 나목 '100분의 55'" }
+  ],
+  "steps": [
+    { "key": "capRate", "expr": "bizType == 0 ? (taxBase <= line1 ? restCap1 : (taxBase <= line2 ? restCap2 : restCap3)) : (taxBase <= line2 ? otherCap1 : otherCap2)" },
+    { "key": "capPurchase", "expr": "floor(taxBase * capRate + 0.0001)" },
+    { "key": "allowed", "expr": "min(purchases, capPurchase)" },
+    { "key": "num", "expr": "bizType == 0 ? (taxBase <= line2 ? restLowNum : restHighNum) : (bizType == 1 ? bakeNum : mfgNum)" },
+    { "key": "den", "expr": "bizType == 0 ? (taxBase <= line2 ? restLowDen : restHighDen) : (bizType == 1 ? bakeDen : mfgDen)" },
+    { "key": "credit", "expr": "floor(allowed * num / den + 0.0001)" },
+    { "key": "overCap", "expr": "max(purchases - capPurchase, 0)" }
+  ],
+  "outputs": [
+    { "key": "credit", "label": "의제매입세액 공제액 (어림값)", "format": "won", "primary": true },
+    { "key": "allowed", "label": "공제 계산에 넣는 매입액", "format": "won" },
+    { "key": "capPurchase", "label": "매입액 한도 (과세표준 × 한도율)", "format": "won" },
+    { "key": "overCap", "label": "한도를 넘어 공제되지 않는 매입액", "format": "won" }
+  ],
+  "notes": [
+    { "when": "overCap > 0", "text": "면세 매입액이 한도를 넘었습니다. 넘는 금액은 이번 과세기간에 공제되지 않습니다. 제조업이라면 2기 확정신고 때 1년 단위로 다시 계산하는 특례(시행령 제84조제3항)를 확인해 보세요." },
+    { "when": "bizType == 0 && taxBase > line2", "text": "음식점 과세표준이 2억 원을 넘어 공제율 108분의 8과 한도율 60%를 적용했습니다." }
+  ],
+  "fine": "개인 일반과세자가 2026년 2기(7~12월) 확정신고를 하는 경우를 가정한 단순 어림값입니다. 과세유흥장소·법인, 간이과세자, 면세 매출이 섞인 경우의 안분, 제조업의 1년 단위 정산 특례, 예정고지·예정신고 때 이미 공제받은 금액, 원 미만 끝수 처리는 반영하지 않았습니다. 공제율 109분의 9는 법에 2026년 12월 31일까지로 적혀 있습니다.",
+  "method": [
+    { "heading": "공제율", "text": "부가가치세법 제42조제1항 표에 따라 음식점 개인사업자는 108분의 8, 과세표준 2억 원 이하이면 2026년 12월 31일까지 109분의 9입니다. 과자점·도정·제분·떡방앗간 개인사업자는 106분의 6, 그 밖의 제조업 중소기업·개인사업자는 104분의 4입니다." },
+    { "heading": "한도", "text": "부가가치세법 시행령 제84조제2항 단서에 따라 2027년 12월 31일까지 개인 음식점은 과세표준의 75%(1억 원 이하)·70%(1억~2억 원)·60%(2억 원 초과), 그 밖의 개인사업자는 65%(2억 원 이하)·55%(2억 원 초과)까지의 매입액에만 공제율을 곱합니다." },
+    { "heading": "계산 순서", "text": "① 과세표준 × 한도율로 매입액 한도를 구하고 ② 실제 면세 매입액과 한도 중 작은 금액에 ③ 공제율을 곱합니다." }
+  ],
+  "tests": [
+    { "inputs": { "bizType": 0, "taxBase": 100000000, "purchases": 50000000 },
+      "expect": { "capPurchase": 75000000, "allowed": 50000000, "credit": 4128440, "overCap": 0 },
+      "why": "음식점, 과세표준 1억(경계값, 75%) → 한도 7,500만. 매입 5,000만이 한도 안. 5,000만 × 9/109 = 4,128,440.36 → 4,128,440원" },
+    { "inputs": { "bizType": 0, "taxBase": 100000000, "purchases": 90000000 },
+      "expect": { "capPurchase": 75000000, "allowed": 75000000, "credit": 6192660, "overCap": 15000000 },
+      "why": "한도 7,500만을 넘는 1,500만은 제외. 7,500만 × 9/109 = 6,192,660.55 → 6,192,660원" },
+    { "inputs": { "bizType": 0, "taxBase": 200000000, "purchases": 160000000 },
+      "expect": { "capPurchase": 140000000, "allowed": 140000000, "credit": 11559633, "overCap": 20000000 },
+      "why": "과세표준 2억(경계값) → 한도율 70%, 공제율 9/109. 한도 1억 4,000만 × 9/109 = 11,559,633.03 → 11,559,633원" },
+    { "inputs": { "bizType": 0, "taxBase": 250000000, "purchases": 200000000 },
+      "expect": { "capPurchase": 150000000, "allowed": 150000000, "credit": 11111111, "overCap": 50000000 },
+      "why": "2억 초과 → 한도율 60%, 공제율 8/108. 2억 5,000만 × 60% = 1억 5,000만 × 8/108 = 11,111,111.1 → 11,111,111원" },
+    { "inputs": { "bizType": 2, "taxBase": 150000000, "purchases": 120000000 },
+      "expect": { "capPurchase": 97500000, "allowed": 97500000, "credit": 3750000, "overCap": 22500000 },
+      "why": "그 밖의 제조업 개인, 2억 이하 → 한도율 65%: 9,750만 × 4/104 = 3,750,000원" },
+    { "inputs": { "bizType": 1, "taxBase": 300000000, "purchases": 100000000 },
+      "expect": { "capPurchase": 165000000, "allowed": 100000000, "credit": 5660377, "overCap": 0 },
+      "why": "떡방앗간 개인, 2억 초과 → 한도율 55%: 한도 1억 6,500만. 매입 1억 × 6/106 = 5,660,377.35 → 5,660,377원" }
+  ]
+}
