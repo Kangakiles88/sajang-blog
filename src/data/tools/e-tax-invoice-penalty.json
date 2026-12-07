@@ -1,0 +1,69 @@
+{
+  "id": "e-tax-invoice-penalty",
+  "name": "전자세금계산서 가산세 계산기",
+  "blurb": "세금계산서를 늦게·종이로 발급했거나 발급하지 않았을 때, 전송이 늦었을 때 붙는 가산세를 어림합니다",
+  "category": "tax",
+  "headline": "전자세금계산서를 늦게 발급하면 가산세가 얼마일까?",
+  "description": "부가가치세법 제60조제2항 기준으로 세금계산서 미발급 2%, 종이 발급·지연 발급 1%, 미전송 0.5%, 지연 전송 0.3% 가산세를 공급가액으로 계산하고, 국세기본법 제49조 중소기업 한도 5천만 원도 반영합니다.",
+  "inputs": [
+    { "key": "supply", "label": "해당 거래의 공급가액", "type": "money", "default": 10000000, "help": "부가세를 뺀 금액. 같은 상황의 거래가 여러 건이면 합쳐서 넣으세요." },
+    { "key": "situation", "label": "어떤 상황인가요?", "type": "select", "default": 3,
+      "help": "기준일은 그 거래가 속한 과세기간의 확정신고기한(7~12월 거래는 다음 해 1월 25일)입니다.",
+      "options": [
+        { "label": "발급시기는 지났지만 확정신고기한 안에 발급 (1%)", "value": 1 },
+        { "label": "의무자인데 종이 세금계산서로 발급 (1%)", "value": 2 },
+        { "label": "확정신고기한까지도 발급하지 않음 (2%)", "value": 3 },
+        { "label": "전송이 늦었지만 확정신고기한 안에 전송 (0.3%)", "value": 4 },
+        { "label": "확정신고기한까지도 전송하지 않음 (0.5%)", "value": 5 }
+      ] }
+  ],
+  "constants": [
+    { "key": "lateIssueRate", "value": 0.01, "label": "지연 발급 가산세 1%",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제60조", "evidence": "제60조제2항제1호 '확정신고 기한까지 세금계산서를 발급하는 경우 그 공급가액의 1퍼센트'" },
+    { "key": "paperRate", "value": 0.01, "label": "의무자의 종이 세금계산서 발급 가산세 1%",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제60조", "evidence": "제60조제2항제2호 단서 가목 '전자세금계산서 외의 세금계산서를 발급한 경우' 공급가액의 1퍼센트" },
+    { "key": "noIssueRate", "value": 0.02, "label": "미발급 가산세 2%",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제60조", "evidence": "제60조제2항제2호 본문 '확정신고 기한까지 세금계산서를 발급하지 아니한 경우 그 공급가액의 2퍼센트'" },
+    { "key": "lateSendRate", "value": 0.003, "label": "지연 전송 가산세 0.3%",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제60조", "evidence": "제60조제2항제3호 '확정신고기한까지 … 발급명세를 전송하는 경우 그 공급가액의 0.3퍼센트'" },
+    { "key": "noSendRate", "value": 0.005, "label": "미전송 가산세 0.5%",
+      "source": "https://www.law.go.kr/법령/부가가치세법/제60조", "evidence": "제60조제2항제4호 '확정신고기한까지 … 전송하지 아니한 경우 그 공급가액의 0.5퍼센트'" },
+    { "key": "capSme", "value": 50000000, "label": "중소기업 가산세 한도 5천만 원 (제60조제2항 제1호·제3~5호만)",
+      "source": "https://www.law.go.kr/법령/국세기본법/제49조", "evidence": "제49조제1항 '각각 5천만원(… 중소기업이 아닌 기업은 1억원)을 한도', 제3호 '부가가치세법 제60조 … 제2항제1호ㆍ제3호부터 제5호까지'" }
+  ],
+  "steps": [
+    { "key": "rate", "expr": "situation == 1 ? lateIssueRate : (situation == 2 ? paperRate : (situation == 3 ? noIssueRate : (situation == 4 ? lateSendRate : noSendRate)))" },
+    { "key": "raw", "expr": "supply * rate" },
+    { "key": "capped", "expr": "(situation == 2 || situation == 3) ? raw : min(raw, capSme)" },
+    { "key": "penalty", "expr": "floor(capped + 0.0001)" }
+  ],
+  "outputs": [
+    { "key": "penalty", "label": "가산세 (어림값)", "format": "won", "primary": true },
+    { "key": "rate", "label": "적용 비율", "format": "percent" }
+  ],
+  "notes": [
+    { "when": "(situation != 2 && situation != 3) && raw > capSme", "text": "중소기업 한도 5천만 원을 적용했습니다. 중소기업이 아니면 한도는 1억 원이고, 일부러 어긴 경우에는 한도가 없습니다." },
+    { "when": "situation == 2 || situation == 3", "text": "미발급·종이 발급 가산세는 국세기본법 제49조의 가산세 한도 대상이 아닙니다." }
+  ],
+  "fine": "부가가치세법 제60조제2항만 반영한 어림값입니다. 같은 거래에 지연 발급(1%)이나 미발급·종이 발급(1~2%)이 적용되면 전송 가산세는 따로 붙지 않으므로 한 상황만 고르세요. 공급받은 쪽의 가산세, 필요적 기재사항 오류(1%), 신고불성실·납부지연 가산세, 수정신고에 따른 감면, 원 단위 끝수 처리는 반영하지 않았습니다. 한도는 중소기업 기준입니다.",
+  "method": [
+    { "heading": "계산 방식", "text": "해당 거래의 공급가액에 상황별 비율을 곱합니다. 지연 발급 1%, 종이 발급 1%, 미발급 2%, 지연 전송 0.3%, 미전송 0.5%(부가가치세법 제60조제2항). 기준일은 그 거래가 속한 과세기간의 확정신고기한입니다." },
+    { "heading": "가산세 한도", "text": "국세기본법 제49조제1항제3호에 따라 지연 발급·지연 전송·미전송 가산세는 의무위반 종류별로 중소기업 5천만 원이 한도입니다. 미발급·종이 발급(제60조제2항제2호)은 한도 대상에 없어 그대로 계산합니다." }
+  ],
+  "tests": [
+    { "inputs": { "supply": 10000000, "situation": 3 }, "expect": { "penalty": 200000 },
+      "why": "미발급: 1,000만 원 × 2% = 200,000원" },
+    { "inputs": { "supply": 10000000, "situation": 2 }, "expect": { "penalty": 100000 },
+      "why": "종이 발급: 1,000만 원 × 1% = 100,000원" },
+    { "inputs": { "supply": 10000000, "situation": 4 }, "expect": { "penalty": 30000 },
+      "why": "지연 전송: 1,000만 원 × 0.3% = 30,000원" },
+    { "inputs": { "supply": 3333333, "situation": 5 }, "expect": { "penalty": 16666 },
+      "why": "미전송: 3,333,333 × 0.5% = 16,666.665 → 원 미만 버림 16,666원" },
+    { "inputs": { "supply": 5000000000, "situation": 1 }, "expect": { "penalty": 50000000 },
+      "why": "지연 발급: 50억 × 1% = 5,000만 원. 한도 5,000만 원과 같아 그대로(경계값)" },
+    { "inputs": { "supply": 6000000000, "situation": 1 }, "expect": { "penalty": 50000000 },
+      "why": "지연 발급: 60억 × 1% = 6,000만 원 → 중소기업 한도 5,000만 원" },
+    { "inputs": { "supply": 6000000000, "situation": 3 }, "expect": { "penalty": 120000000 },
+      "why": "미발급: 60억 × 2% = 1억 2,000만 원. 제2호는 한도 대상이 아니라 그대로" }
+  ]
+}
