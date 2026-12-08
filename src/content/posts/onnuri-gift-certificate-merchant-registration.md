@@ -1,116 +1,38 @@
 ---
 title: "온누리상품권 가맹점 등록 조건과 신청 방법: 연매출 30억 원 이하, 승인까지 7~10일 (2026년 기준)"
-description: "전통시장·상점가에서 장사하는 사장님이 온누리상품권 가맹점으로 등록하려면 어떤 조건을 갖추고 무엇을 준비해야 하는지, 2026년 6월 17일부터 달라진 매출 30억 원 기준과 제한업종, 3년 유효기간 갱신까지 공식 안내로 정리했습니다."
+description: 전통시장·상점가에서 장사하는 사장님이 온누리상품권 가맹점으로 등록하려면 어떤 조건을 갖추고 무엇을 준비해야 하는지, 2026년 6월 17일부터 달라진 매출 30억 원 기준과 제한업종, 3년 유효기간 갱신까지 공식 안내로 정리했습니다.
 category: support
-pubDate: 2026-11-30
-tags: ["온누리상품권 가맹점", "온누리상품권 가맹점 신청", "온누리상품권 가맹 조건", "온누리상품권 제한업종", "온누리 가맹점 갱신"]
+pubDate: 2026-12-08
+tags:
+  - 온누리상품권 가맹점
+  - 온누리상품권 가맹점 신청
+  - 온누리상품권 가맹 조건
+  - 온누리상품권 제한업종
+  - 온누리 가맹점 갱신
 keyPoints:
-  - label: "대상"
-    value: "전통시장·상점가·골목형상점가·상권활성화구역 안 점포, 제한업종이 아니고 직전 연도 매출 30억 원 이하"
-  - label: "신청"
-    value: "온누리상품권 가맹점 플랫폼(frc.sbiz.or.kr)에서 신규가맹 신청, 점포 내·외부 사진 2장 필수"
-  - label: "기간"
-    value: "심사 7~10일, 결과는 문자로. 승인 다음 날부터 디지털 온누리 QR·카드 결제 가능"
-  - label: "유효기간"
-    value: "3년. 만료 3개월 전부터 10일 전까지 갱신 신청, 안 하면 말소"
+  - label: 대상
+    value: 전통시장·상점가·골목형상점가·상권활성화구역 안 점포, 제한업종이 아니고 직전 연도 매출 30억 원 이하
+  - label: 신청
+    value: 온누리상품권 가맹점 플랫폼(frc.sbiz.or.kr)에서 신규가맹 신청, 점포 내·외부 사진 2장 필수
+  - label: 기간
+    value: 심사 7~10일, 결과는 문자로. 승인 다음 날부터 디지털 온누리 QR·카드 결제 가능
+  - label: 유효기간
+    value: 3년. 만료 3개월 전부터 10일 전까지 갱신 신청, 안 하면 말소
 sources:
-  - title: "정책브리핑(중소벤처기업부) — 연매출 30억 초과 점포, 온누리상품권 가맹 제외…영세상인 지원 강화 (2026.6.9.)"
-    url: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-  - title: "온누리상품권 가맹점 플랫폼(소상공인시장진흥공단) — 가맹기준안내"
-    url: "https://frc.sbiz.or.kr/afms/afm/SAINF0004M03/page.do"
-  - title: "온누리상품권 가맹점 플랫폼 — 가맹대상안내"
-    url: "https://frc.sbiz.or.kr/afms/afm/SAINF0004M04/page.do"
-  - title: "온누리상품권 가맹점 플랫폼 — 가맹제한업종"
-    url: "https://frc.sbiz.or.kr/afms/afm/SAINF0004M01/page.do"
-  - title: "온누리상품권 가맹점 플랫폼 — 자주 묻는 질문"
-    url: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-  - title: "온누리상품권 가맹점 플랫폼 공지 — 6월 17일(수)부터 온누리상품권 가맹 등록 기준이 변경됩니다"
-    url: "https://frc.sbiz.or.kr/afms/afm/SNNTC0001M02/page.do?PST_SN=76"
-  - title: "온누리상품권 가맹점 플랫폼 공지 — 가맹점플랫폼 갱신기간 만료 가맹점의 신규신청 안내 (2026.10.14.)"
-    url: "https://frc.sbiz.or.kr/afms/afm/SNNTC0001M02/page.do?PST_SN=105"
-factCheck:
-  checkedAt: "2026-11-30"
-  items:
-    - claim: "개정 전통시장법 시행령 시행일"
-      value: "2026년 6월 17일"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 4문단 '개정 시행령은 이달 17일부터 시행된다'(2026.06.09 기사). 가맹점 플랫폼 공지 제목 '6월 17일(수)부터 … 변경됩니다'도 같음"
-      status: "일치"
-    - claim: "시행령 개정안 국무회의 의결일"
-      value: "2026년 6월 9일"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 '중소벤처기업부는 9일 국무회의에서 … 의결됐다', 기사 날짜 2026.06.09"
-      status: "일치"
-    - claim: "가맹 제한 매출 기준"
-      value: "30억 원"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 '직전 사업연도 매출액 또는 온누리상품권 환전액이 30억 원을 초과하는 경우에도 … 등록할 수 없다'. 가맹기준안내 '매출액이 30억원 이하인 사업자라면 … 등록'도 같음"
-      status: "일치"
-    - claim: "매출 확인 연도"
-      value: "2026년에 신청하면 2025년 매출을 봅니다"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 'Q. 연매출 30억원은 어떤 기준으로 산정되나요?' '직전 사업연도 : 신청 연도의 전년도 매출(예: ‘26년 신청 시 → ’25년 매출 확인)'"
-      status: "일치"
-    - claim: "신청 후 승인까지 걸리는 기간"
-      value: "7~10일"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 2쪽 'Q. … 승인되기 까지 얼마나 소요될까요?' '7~10일 정도 소요되며, 결과는 문자로 통보될 예정'"
-      status: "일치"
-    - claim: "디지털 온누리 결제 가능 시점"
-      value: "다음 날부터"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 2쪽 'Q. … 승인 후에 다음 절차는' '승인 당일은 디지털온누리 QR/카드 결제가 되지 않습니다. 승인 후 익일부터 … 가능'"
-      status: "일치"
-    - claim: "QR결제키트 배송 기간"
-      value: "2~4주"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 2쪽 같은 답변 'QR결제키트는 가맹점 승인 후 배송까지 2~4주 정도 소요'"
-      status: "일치"
-    - claim: "점포 현장사진 첨부"
-      value: "점포 내·외부 현장사진 2장"
-      source: "https://frc.sbiz.or.kr/afms/afm/SNNTC0001M02/page.do?PST_SN=105"
-      evidence: "공지 이미지 '4 신청내용을 작성합니다' 아래 '점포 내·외부 현장사진 2장을 필수로 첨부합니다'"
-      status: "일치"
-    - claim: "가맹점 유효기간"
-      value: "3년"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 '온누리상품권 가맹점의 유효기간은 3년이며'"
-      status: "일치"
-    - claim: "갱신 신청 기간"
-      value: "만료일 3개월 전부터 10일 전까지"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 '유효기간 만료일 3개월 전부터 10일 전까지 … 갱신 신청'. FAQ 'Q. 가맹 갱신은 언제부터' 답변도 같음"
-      status: "일치"
-    - claim: "기존 가맹점 유효기간 계산"
-      value: "2023년 10월 19일 이전에 등록한 가맹점은 일괄 2026년 10월 18일까지"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 'Q. 제 가맹점의 유효기간은 어떻게 계산되나요?' '2023.10.19 이전 등록된 가맹점은 일괄 2026.10.18.까지 … 2023.10.20 이후 … 등록일로부터 3년'"
-      status: "일치"
-    - claim: "부정유통 과징금"
-      value: "부당이득금의 최대 3배"
-      source: "https://www.korea.kr/news/policyNewsView.do?newsId=148966167"
-      evidence: "정책뉴스 '실제 물품 또는 용역 거래 없이 … 수취하거나 환전하는 경우에는 부당이득금의 최대 3배 이내 범위에서 과징금'"
-      status: "일치"
-    - claim: "중소기업 통합콜센터"
-      value: "1357"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 2쪽 '자세한 문의는 중소기업 통합콜센터 1357'"
-      status: "일치"
-    - claim: "디지털온누리상품권 콜센터"
-      value: "1670-1600"
-      source: "https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do"
-      evidence: "FAQ 2쪽 '디지털온누리상품권 콜센터 1670 -1600'"
-      status: "일치"
-reviewNotes: |
-  - 계산기 없음: 가맹 등록은 조건 확인과 신청 절차가 주제라 사장님이 해볼 계산이 없음(매출 30억 원 이하인지 확인하는 것뿐).
-  - 공지(PST_SN=76, 105)의 본문은 이미지라서 내장 브라우저로 이미지를 열어 읽었습니다. 검토 때 이미지에서 확인해 주세요.
-  - 내부 링크 2개만 건 이유: 온누리 가맹과 실제로 이어지는 발행 글은 국세증명 발급(서류 체크리스트)과 면세사업자 수입금액(사업장현황신고) 정도. 폐업 체크리스트는 '폐업 가맹점 말소' 공지를 열어 확인하지 못해 연결하지 않음.
-  - 매출 증빙 서류를 사업자 유형별(일반·간이·면세, 개인·법인)로 나눈 표가 공지 이미지에 있으나 글자가 작아 정확히 읽지 못해, 본문에는 FAQ의 서류 3종만 '사업자 유형에 맞는 것'으로 적음.
-  - 가맹제한업종 페이지 문구에 '36종'이 있으나 표의 행 수와 맞지 않아 개수는 쓰지 않음.
-  - 2027년 1월 이후 기준 변경 공고는 아직 없음(2026-11-30 확인). 발행 전 플랫폼 공지사항을 한 번 더 확인해 주세요.
-  - 예전 글에 넣을 링크:
-    - support-application-documents '## 홈택스에서 국세증명은 어떻게 발급하나요?' 첫 문단 끝에: "온누리상품권 가맹 신청 때도 매출 증빙으로 과세표준증명을 냅니다([온누리상품권 가맹점 등록 조건](/posts/onnuri-gift-certificate-merchant-registration/))."
-    - sme-management-stability-voucher '## 어디에 쓸 수 있나요?' 끝에(내용이 맞을 때만): 손님 결제 수단을 늘리려는 사장님께 "[온누리상품권 가맹점 신청 방법](/posts/onnuri-gift-certificate-merchant-registration/)" 안내
+  - title: 정책브리핑(중소벤처기업부) — 연매출 30억 초과 점포, 온누리상품권 가맹 제외…영세상인 지원 강화 (2026.6.9.)
+    url: https://www.korea.kr/news/policyNewsView.do?newsId=148966167
+  - title: 온누리상품권 가맹점 플랫폼(소상공인시장진흥공단) — 가맹기준안내
+    url: https://frc.sbiz.or.kr/afms/afm/SAINF0004M03/page.do
+  - title: 온누리상품권 가맹점 플랫폼 — 가맹대상안내
+    url: https://frc.sbiz.or.kr/afms/afm/SAINF0004M04/page.do
+  - title: 온누리상품권 가맹점 플랫폼 — 가맹제한업종
+    url: https://frc.sbiz.or.kr/afms/afm/SAINF0004M01/page.do
+  - title: 온누리상품권 가맹점 플랫폼 — 자주 묻는 질문
+    url: https://frc.sbiz.or.kr/afms/afm/SFNFR0001M01/page.do
+  - title: 온누리상품권 가맹점 플랫폼 공지 — 6월 17일(수)부터 온누리상품권 가맹 등록 기준이 변경됩니다
+    url: https://frc.sbiz.or.kr/afms/afm/SNNTC0001M02/page.do?PST_SN=76
+  - title: 온누리상품권 가맹점 플랫폼 공지 — 가맹점플랫폼 갱신기간 만료 가맹점의 신규신청 안내 (2026.10.14.)
+    url: https://frc.sbiz.or.kr/afms/afm/SNNTC0001M02/page.do?PST_SN=105
 ---
 
 전통시장이나 상점가, 골목형상점가 안에서 장사하는 사장님은 **온누리상품권 가맹점 플랫폼(frc.sbiz.or.kr)**에서 직접 가맹점 등록을 신청할 수 있습니다. 다만 **2026년 6월 17일부터 직전 연도 매출이 30억 원을 넘는 점포와 병·의원, 세무·법무 사무소 같은 일부 업종은 새로 등록할 수 없습니다.** 신청하면 심사에 7~10일 정도 걸리고, 등록하면 3년마다 갱신해야 합니다.
