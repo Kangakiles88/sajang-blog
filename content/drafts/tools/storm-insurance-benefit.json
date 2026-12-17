@@ -1,0 +1,64 @@
+{
+  "id": "storm-insurance-benefit",
+  "name": "소상공인 풍수해보험 자부담·혜택 계산기",
+  "blurb": "풍수해보험 견적에서 정부지원 55%를 뺀 내 부담과, 정책자금 금리·보증수수료 우대로 줄어드는 비용을 어림합니다",
+  "category": "support",
+  "headline": "풍수해보험에 들면 내 부담은 얼마, 돌아오는 혜택은 얼마일까?",
+  "description": "소상공인 상가·공장 풍수해·지진재해보험의 총보험료에서 정부지원 55%와 지자체 추가지원을 뺀 자부담을 계산하고, 가입자 우대(정책자금 금리 0.1%p, 지역신보 보증수수료 1.0%→0.8%)로 1년에 줄어드는 비용과 비교합니다.",
+  "inputs": [
+    { "key": "premium", "label": "총보험료 (보험사 견적의 연간 보험료 총액)", "type": "money", "default": 100000, "help": "정부지원을 빼기 전 금액입니다. 보험사 견적서의 '총보험료'를 넣으세요." },
+    { "key": "localSupport", "label": "지자체 추가지원 금액", "type": "money", "default": 0, "help": "시·군·구가 자부담 보험료를 더 지원하는 경우 그 금액. 모르면 0" },
+    { "key": "loanBalance", "label": "우대금리를 받을 정책자금 대출 잔액", "type": "money", "default": 0, "help": "소상공인시장진흥공단 정책자금 중 우대금리가 적용되는 대출의 잔액. 없으면 0" },
+    { "key": "guarantee", "label": "지역신용보증재단 일반보증 금액", "type": "money", "default": 0, "help": "새로 받거나 연장할 지역신보 일반보증 금액. 없으면 0" }
+  ],
+  "constants": [
+    { "key": "govRate", "value": 0.55, "label": "소상공인 상가·공장 정부 보험료 지원율 55%",
+      "source": "https://www.mois.go.kr/frt/sub/a06/b11/insuranceProducts/screen.do", "evidence": "행정안전부 풍수해·지진재해보험 운영 '보험료 지원' 항목 '(상가·공장) 55%'. 2026.11.22. 보도자료 참고1 '소상공인 55%'도 같음" },
+    { "key": "loanDiscount", "value": 0.001, "label": "정책자금 대출 금리 우대 0.1%p",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790282", "evidence": "2026.11.22. 행정안전부 보도자료 1쪽 '소상공인시장진흥공단 정책자금 대출 시 0.1%p 금리 우대'" },
+    { "key": "feeBefore", "value": 0.01, "label": "지역신보 일반보증 수수료(인하 전) 1.0%",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790282", "evidence": "같은 보도자료 1쪽 '지역신용보증재단 일반보증 수수료 인하(1.0%→0.8%)'" },
+    { "key": "feeAfter", "value": 0.008, "label": "지역신보 일반보증 수수료(가입자) 0.8%",
+      "source": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790282", "evidence": "같은 보도자료 1쪽 '일반보증 수수료 인하(1.0%→0.8%)'" }
+  ],
+  "steps": [
+    { "key": "govSupport", "expr": "round(premium * govRate)" },
+    { "key": "myPay", "expr": "max(0, premium - govSupport - localSupport)" },
+    { "key": "loanSave", "expr": "round(loanBalance * loanDiscount)" },
+    { "key": "feeSave", "expr": "round(guarantee * (feeBefore - feeAfter))" },
+    { "key": "net", "expr": "loanSave + feeSave - myPay" }
+  ],
+  "outputs": [
+    { "key": "myPay", "label": "내가 낼 보험료 (자부담, 1년)", "format": "won", "primary": true },
+    { "key": "govSupport", "label": "정부 지원 보험료 (55%)", "format": "won" },
+    { "key": "loanSave", "label": "정책자금 금리 0.1%p 우대로 줄어드는 이자 (1년)", "format": "won" },
+    { "key": "feeSave", "label": "보증수수료 0.2%p 인하로 줄어드는 수수료 (1년)", "format": "won" },
+    { "key": "net", "label": "우대 혜택 − 자부담 (플러스면 혜택이 더 큼)", "format": "won" }
+  ],
+  "notes": [
+    { "when": "localSupport > 0 && premium - govSupport - localSupport < 0", "text": "지자체 지원액이 자부담보다 커서 자부담을 0원으로 계산했습니다." },
+    { "when": "loanBalance > 0", "text": "금리 우대는 상품·유형에 따라 다른 우대와 겹치지 않거나 고정금리 자금에는 적용되지 않을 수 있습니다. 신청할 때 소상공인시장진흥공단에 확인하세요." }
+  ],
+  "fine": "1년 기준 어림값입니다. 보험료는 지역·면적·가입금액·건물 구조에 따라 보험사가 정하고, 정부지원액의 원 단위 처리는 보험사마다 다를 수 있습니다. 대출 잔액이 1년 동안 줄어드는 것, 보증수수료의 실제 산정 방식(보증기간·잔액), 보증비율 상향(85%→90%)·심사 우대·지원사업 가점처럼 돈으로 바로 환산되지 않는 혜택, 실제 재난 때 받는 보험금은 반영하지 않았습니다.",
+  "method": [
+    { "heading": "자부담 보험료", "text": "행정안전부 안내에 따라 소상공인 상가·공장 보험료의 55%를 정부가 지원합니다. 총보험료에서 정부지원(55%)과 지자체 추가지원을 빼면 내가 낼 보험료입니다." },
+    { "heading": "가입자 우대 혜택", "text": "2026년 11월 22일 행정안전부 보도자료에 따라 가입 소상공인은 소상공인시장진흥공단 정책자금 금리 0.1%p 우대, 지역신용보증재단 일반보증 수수료 1.0%→0.8% 인하를 받습니다. 대출 잔액 × 0.1%, 보증금액 × 0.2%를 1년치 절감액으로 어림했습니다." }
+  ],
+  "tests": [
+    { "inputs": { "premium": 89000, "localSupport": 0, "loanBalance": 0, "guarantee": 0 },
+      "expect": { "govSupport": 48950, "myPay": 40050, "loanSave": 0, "feeSave": 0, "net": -40050 },
+      "why": "총보험료 89,000원 × 55% = 48,950원 지원, 자부담 89,000 − 48,950 = 40,050원. 대출·보증이 없으면 혜택 0원, 순효과 −40,050원" },
+    { "inputs": { "premium": 100000, "localSupport": 0, "loanBalance": 50000000, "guarantee": 50000000 },
+      "expect": { "govSupport": 55000, "myPay": 45000, "loanSave": 50000, "feeSave": 100000, "net": 105000 },
+      "why": "지원 100,000 × 55% = 55,000원, 자부담 45,000원. 대출 5천만 × 0.1% = 50,000원, 보증 5천만 × (1.0% − 0.8%) = 100,000원. 50,000 + 100,000 − 45,000 = 105,000원" },
+    { "inputs": { "premium": 100000, "localSupport": 45000, "loanBalance": 0, "guarantee": 0 },
+      "expect": { "govSupport": 55000, "myPay": 0, "net": 0 },
+      "why": "경계값: 지자체가 자부담 45,000원을 딱 맞게 지원하면 100,000 − 55,000 − 45,000 = 0원" },
+    { "inputs": { "premium": 100000, "localSupport": 60000, "loanBalance": 0, "guarantee": 0 },
+      "expect": { "govSupport": 55000, "myPay": 0, "net": 0 },
+      "why": "지자체 지원 60,000원이 자부담 45,000원보다 많아도 마이너스가 되지 않고 0원" },
+    { "inputs": { "premium": 155800, "localSupport": 0, "loanBalance": 70000000, "guarantee": 0 },
+      "expect": { "govSupport": 85690, "myPay": 70110, "loanSave": 70000, "net": -110 },
+      "why": "155,800 × 55% = 85,690원 지원, 자부담 70,110원. 대출 7천만 × 0.1% = 70,000원. 70,000 − 70,110 = −110원" }
+  ]
+}

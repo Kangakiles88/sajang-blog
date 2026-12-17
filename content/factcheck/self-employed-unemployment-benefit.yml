@@ -1,0 +1,200 @@
+slug: self-employed-unemployment-benefit
+title: "자영업자 실업급여 조건과 금액: 폐업 후 120~210일, 하루 35,900~66,600원 (2026년 기준)"
+publishedOn: 2026-12-17
+checkedAt: 2026-11-26
+items:
+  - claim: "수급 요건: 폐업일 전 보험료 납부 기간"
+    value: 폐업일 전 24개월 동안
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제69조의3제1호 '폐업일 이전 24개월간 … 피보험 단위기간이 합산하여 1년 이상일 것'. 공단 hrd.jsp 수급요건 2도 같은 표현
+    status: 일치
+  - claim: 구직급여 하루 금액 범위 (1등급~7등급)
+    value: 35,900원에서 66,600원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 등급별 표 '구직급여일액' 1등급 35,900 … 7등급 66,600
+    status: 일치
+  - claim: 등급별 구직급여일액 2·3·5·6등급
+    value: 41,000원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 같은 표 2등급 41,000, 3등급 46,100, 5등급 56,400, 6등급 61,500
+    status: 일치
+  - claim: 4등급 구직급여일액
+    value: 51,200원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 같은 표 4등급 51,200
+    status: 일치
+  - claim: 소정급여일수 (1년 이상 3년 미만)
+    value: 120일
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 소정급여일수 표 '1년이상 - 3년미만 120일'
+    status: 일치
+  - claim: 소정급여일수 (3년 이상 5년 미만)
+    value: 150일
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 같은 표 '3년이상 - 5년미만 150일'
+    status: 일치
+  - claim: 소정급여일수 (5년 이상 10년 미만)
+    value: 180일
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 같은 표 '5년이상 - 10년미만 180일'
+    status: 일치
+  - claim: 소정급여일수 (10년 이상)
+    value: 210일
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 같은 표 '10년이상 210일'
+    status: 일치
+  - claim: 구직급여일액 = 기초일액의 비율
+    value: 60%
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: "고용보험법 제69조의5 '기초일액에 100분의 60을 곱한 금액'. hrd.jsp '구직급여일액 : 기초일액의 60%'"
+    status: 일치
+  - claim: 기초일액 산정 기간
+    value: 3년 이상이면 폐업일 전 3년
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제69조의4제1항 제1호 '마지막 폐업일 이전 3년의 피보험기간', 제2호 3년 미만은 '그 피보험기간'
+    status: 일치
+  - claim: 등급별 기준보수(월) 1~7등급
+    value: 182만 원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/insu.jsp
+    evidence: insu.jsp 등급별 월 보험료 표 '1등급 1,820,000원' … '7등급 3,380,000원'
+    status: 일치
+  - claim: 등급별 월 보험료 1~7등급
+    value: 40,950원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/insu.jsp
+    evidence: insu.jsp 같은 표 '월 보험료(2.25%)' 40,950원 … 76,050원
+    status: 일치
+  - claim: 계산 예시 1등급 2년
+    value: 35,900원 × 120일 = 4,308,000원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 1등급 일액 35,900 × '1년이상-3년미만 120일' (곱셈 직접 계산)
+    status: 일치
+  - claim: 계산 예시 4등급 4년
+    value: 51,200원 × 150일 = 7,680,000원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 4등급 일액 51,200 × '3년이상-5년미만 150일' (곱셈 직접 계산)
+    status: 일치
+  - claim: 계산 예시 7등급 10년 이상
+    value: 66,600원 × 210일 = 13,986,000원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 7등급 일액 66,600 × '10년이상 210일' (곱셈 직접 계산)
+    status: 일치
+  - claim: 보험료 연속 미납 시 보험관계 소멸
+    value: 6개월 연속
+    source: https://www.comwel.or.kr/comwel/paym/ownr/join.jsp
+    evidence: join.jsp 필수 안내사항 '월별 보험료 연속 6회 미납시 자동 소멸됨(이후 보험료를 완납하여도 보험관계 다시 살아나지 않음)'
+    status: 일치
+  - claim: 체납 시 실업급여 지급 제한 횟수
+    value: 1~3회 이상
+    source: https://www.comwel.or.kr/comwel/paym/ownr/join.jsp
+    evidence: join.jsp '보험료 1∼3회 이상 체납자는 실업급여 지급하지 않음(추후 납부 가능)'. 법정 횟수표는 시행규칙 별표 2의4(첨부 파일, 미열람)
+    status: 일치
+  - claim: 체납 지급제한 예외
+    value: 첫 실업인정일까지
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의4 단서 '최초의 실업인정일까지 체납한 고용보험료 및 그에 따른 연체금을 전부 납부한 경우에는 실업급여를 지급'
+    status: 일치
+  - claim: 실업급여 가입 제한 연령
+    value: 만 65세 이상
+    source: https://www.comwel.or.kr/comwel/paym/ownr/join.jsp
+    evidence: join.jsp '가입자 연령이 만 65세 이상인 경우 고용안정·직업능력개발사업에만 가입할 수 있음'
+    status: 일치
+  - claim: "인정 폐업 사유: 연속 적자"
+    value: 직전 6개월 동안 매달 연속 적자
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제1항제1호가목 '폐업한 날이 속하는 달의 직전 6개월 동안 연속하여 매월 적자가 지속된 경우'
+    status: 일치
+  - claim: "인정 폐업 사유: 매출 감소"
+    value: 20% 이상 감소
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제1항제1호나목 '직전 3개월(기준월)의 월평균 매출액이 … 직전 연도 중 같은 기간 … 또는 직전 연도의 월평균 매출액 … 100분의 20 이상 감소'
+    status: 일치
+  - claim: "인정 폐업 사유: 매출 감소 추세"
+    value: 그 전 2분기
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제1항제1호다목 '기준월의 월평균 매출액과 기준월 직전 2분기의 분기별 월평균 매출액이 계속 감소 추세'
+    status: 일치
+  - claim: "인정 폐업 사유: 가족 간호"
+    value: 30일 이상 직접 간호
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제2항제2호 '부모나 동거하고 있는 친족의 질병ㆍ부상 등으로 … 30일 이상 직접 간호'
+    status: 일치
+  - claim: "인정 폐업 사유: 이사로 인한 통근"
+    value: 출퇴근에 3시간 이상
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제2항제4호 '통상의 교통수단으로 출퇴근을 하는 데에 3시간 이상이 걸려 폐업'
+    status: 일치
+  - claim: "인정 폐업 사유: 육아 자녀 나이"
+    value: 8세 이하 또는 초등학교 2학년 이하
+    source: https://www.law.go.kr/법령/고용보험법시행규칙/제115조의2
+    evidence: 시행규칙 제115조의3제2항제5호의2 '임신, 출산, 8세 이하 또는 초등학교 2학년 이하 자녀(입양한 자녀를 포함한다)의 육아'
+    status: 일치
+  - claim: 대기기간
+    value: 7일
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제49조제1항 '실업의 신고일부터 계산하기 시작하여 7일간은 대기기간', 제69조의9제1항이 제47조~제49조를 자영업자에 준용
+    status: 일치
+  - claim: 실업인정 주기
+    value: 1~4주
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제44조제2항 '1주부터 4주의 범위에서 직업안정기관의 장이 지정한 날'(제69조의9 준용). hrd.jsp '1∼4주 범위에서 고용센터가 지정한 날에 출석'
+    status: 일치
+  - claim: 수급기간
+    value: 폐업일 다음 날부터 12개월
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제48조제1항 '이직일의 다음 날부터 계산하기 시작하여 12개월 내에 … 소정급여일수를 한도로 하여 지급', 제69조의9제1항으로 자영업자에 준용
+    status: 일치
+  - claim: 근로자 피보험기간 합산 가능 기간
+    value: 3년 안에
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제50조제4항제2호 '상실한 날부터 3년 이내에 자영업자로서 피보험자격을 다시 취득한 경우 … 본인이 종전의 피보험기간을 합산하여 줄 것을 원하는 때에 한정하여 합산'
+    status: 일치
+  - claim: 부정수급 추가징수
+    value: 받은 금액의 2배 이하
+    source: https://www.law.go.kr/법령/고용보험법/제69조의3
+    evidence: 고용보험법 제62조제2항 '지급받은 구직급여액의 2배 이하의 금액을 추가로 징수할 수 있다'(제69조의9 준용)
+    status: 일치
+  - claim: 구직급여 수급 후 재가입 제한
+    value: 2년
+    source: https://www.comwel.or.kr/comwel/paym/ownr/targ.jsp
+    evidence: targ.jsp '(수급자 가입 제한) … 자영업자 구직급여 수급 종료일로부터 2년이 경과한 사람'
+    status: 일치
+  - claim: 내일배움카드 훈련비 한도
+    value: 300만~500만 원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 직업능력개발 지원 '훈련비용은 300~500만원 한도로 지원', 지원대상 '고용보험료를 체납하지 않은 자'
+    status: 일치
+  - claim: 문의 전화
+    value: 1588-0075
+    source: https://www.comwel.or.kr/comwel/paym/ownr/insu.jsp
+    evidence: "insu.jsp '문의처 : 근로복지공단(1588-0075)', hrd.jsp '고용노동부 고객상담센터 1350'"
+    status: 일치
+  - claim: 등급별 구직급여일액 3·5·6등급
+    value: 46,100원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 등급별 표 3등급 46,100, 5등급 56,400, 6등급 61,500 (본문 표에 56,400원·61,500원도 같은 값)
+    status: 일치
+  - claim: 등급별 기준보수 2~7등급
+    value: 338만 원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/insu.jsp
+    evidence: insu.jsp 등급별 표 2,080,000원·2,340,000원·2,600,000원·2,860,000원·3,120,000원·3,380,000원 (본문 표와 같음)
+    status: 일치
+  - claim: 등급별 월 보험료 2~7등급
+    value: 76,050원
+    source: https://www.comwel.or.kr/comwel/paym/ownr/insu.jsp
+    evidence: insu.jsp 등급별 표 46,800원·52,650원·58,500원·64,350원·70,200원·76,050원 (본문 표와 같음)
+    status: 일치
+  - claim: 고용노동부 고객상담센터 전화
+    value: "1350"
+    source: https://www.comwel.or.kr/comwel/paym/ownr/hrd.jsp
+    evidence: hrd.jsp 하단 '문의처 고용노동부 고객상담센터 1350'
+    status: 일치
+  - claim: 정부 보험료 지원 비율 (계산기 기준, 2026년)
+    value: 1~2등급 80%, 3~4등급 60%, 5~7등급 50%
+    source: https://www.semas.or.kr/web/SUP01/SUP0117/SUP011704.kmdc
+    evidence: 소진공 '가입 등급별 보험료 지원금액' 표 '지원비율 80% 60% 50%', 월 지원금액 1등급 32,760(=40,950×80%), 3등급 31,590(=52,650×60%), 5등급 32,175(=64,350×50%)
+    status: 일치
+  - claim: 2026년 고용보험료 지원 신규 접수 마감
+    value: 8월에 마감
+    source: https://www.semas.or.kr/web/SUP01/SUP0117/SUP011704.kmdc
+    evidence: 소진공 '접수마감 일정 안내' 기존가입자 '26.8.13일 00시, 신규가입자 '26.8.18일 18시 (예산 소진)
+    status: 일치
